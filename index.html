@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Support</title>
+    <script src="https://sumsub.com"></script>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; }
+        #sumsub-container { height: 100vh; width: 100vw; }
+    </style>
+</head>
+<body>
+    <div id="sumsub-container"></div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const accessToken = urlParams.get('token');
+
+        if (accessToken) {
+            const snsWebSdkInstance = snsWebSdk.init(
+                accessToken,
+                () => Promise.resolve(accessToken) 
+            )
+            .withConf({ lang: 'ru' })
+            .build();
+            snsWebSdkInstance.launch('#sumsub-container');
+        } else {
+            document.body.innerHTML = '<h2 style="text-align:center;margin-top:20%;">Токен не найден. Добавьте ?token=... к адресу</h2>';
+        }
+    </script>
+</body>
+</html>
